@@ -7,14 +7,14 @@
 ## TL;DR
 
 - **Bonsai** is a new signature scheme proposed for Zcash **transparent** addresses, the public side of Zcash that works like Bitcoin.
-- It is built only from SHA-2 hash functions. Researchers know no quantum method that breaks a good hash quickly.
-- On a Ledger Nano S Plus it signs in about 24 seconds, and each signature takes 7,812 bytes.
+- It is built only from hash functions (BLAKE2s and BLAKE2b). Researchers know no quantum method that breaks a good hash quickly.
+- On a Ledger Nano S Plus it signs in about 9 seconds, and each signature takes 7,812 bytes.
 - The Zakura team published it on December 3, 2026, with the goal of shipping it within weeks. No activation date is set yet.
 - Shielded ZEC has its own plan: the Ironwood pool creates notes that can move into a future post-quantum protocol.
 
 ---
 
-![Infographic: on the left, a padlock and a quantum computer show that spending from a transparent address reveals the public key; in the center, a bonsai tree built from hash nodes reads "One-Way Hash Blender, built on SHA-2 hashes"; on the right, Bonsai signatures are 7,812 bytes against 16,224 for SLH-DSA SHA2-192s, sign in about 24 seconds against about 11 minutes on a Ledger Nano S Plus, and allow 2.9 million signatures per key, or 462 million for high-volume users; the bottom strip says Bonsai covers transparent t-addresses, shielded ZEC follows the Ironwood path, and the status is proposed on December 3, 2026 by Zakura with no activation date yet](/content-images/bonsai-explained.webp)
+![Infographic: on the left, a padlock and a quantum computer show that spending from a transparent address reveals the public key; in the center, a bonsai tree built from hash nodes reads "One-Way Hash Blender, built on BLAKE2 hashes"; on the right, Bonsai signatures are 7,812 bytes against 16,224 for SLH-DSA SHA2-192s, sign in about 9.5 seconds against about 11 minutes on a Ledger Nano S Plus, and have a budget of about 2.1 million signatures per key, or about 268 million for high-volume users; the bottom strip says Bonsai covers transparent t-addresses, shielded ZEC follows the Ironwood path, and the status is proposed on December 3, 2026 by Zakura with no activation date yet](/content-images/bonsai-explained.webp)
 
 ## Who is this for
 
@@ -49,15 +49,15 @@ On a hardware wallet, the standard SLH-DSA settings are either slow or heavy. Za
 | | Bonsai | SLH-DSA SHA2-192s |
 |---|---|---|
 | Signature size | 7,812 bytes | 16,224 bytes |
-| Signing on a Ledger Nano S Plus (9 tries out of 10) | about 24 seconds | nearly 11 minutes |
-| Work for nodes to verify | 4 times less | baseline |
+| Signing on a Ledger Nano S Plus (9 tries out of 10) | about 9.5 seconds | nearly 11 minutes |
+| Work for nodes to verify | almost 5 times less | baseline |
 
 ### Two profiles, one format
 
-- Regular is for phones and hardware wallets. One key handles about 2.9 million signatures.
-- High-volume is for exchanges, mining pools and other busy servers. One key handles about 462 million signatures, and a server signs in about 0.14 seconds.
+- Regular is for phones and hardware wallets. One key has a budget of 2²¹ signatures, about 2.1 million.
+- High-volume is for exchanges, mining pools and other busy servers. One key has a budget of 2²⁸ signatures, about 268 million, and a laptop signs in about 25 milliseconds.
 
-Both profiles produce the same 7,812-byte signature. Each key comes with a signature budget, and every signature under that budget keeps the full 160-bit security level. For one person, 2.9 million signatures is more than a lifetime of payments.
+Both profiles produce the same 7,812-byte signature. Each key comes with a signature budget, and every signature under that budget keeps the full 160-bit security level. For one person, 2.1 million signatures is more than a lifetime of payments.
 
 <br/>
 
