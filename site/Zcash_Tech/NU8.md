@@ -6,15 +6,15 @@
 
 *New locks for the Zcash house*
 
-> **Status as of December 16, 2026:** NU8 is due for activation at block height 3,685,000. [ZIP 280](https://zips.z.cash/zip-0280) has Draft status. 
+> **Status as of December 18, 2026:** NU8 activated on Zcash Mainnet at block 3,685,000 on December 17, 2026 ([Zcash Foundation announcement on the Zcash Community Forum](https://forum.zcashcommunity.com/t/60258)). [ZIP 280](https://zips.z.cash/zip-0280) still shows Draft status in the ZIPs repository.
 
 ## TL;DR
 
-- NU8 is the next Zcash [network upgrade](/start-here/network-upgrades). Its job is to prepare Zcash for quantum computers.
+- NU8 is the latest Zcash [network upgrade](/start-here/network-upgrades). Its job is to prepare Zcash for quantum computers.
 - Transparent ZEC gets a new kind of address. Coins sent there can only be spent with **Bonsai**, a signature built from hash functions.
 - The **Sapling** pool becomes exit-only. You can still spend and move Sapling coins, and new coins can no longer enter.
 - Transactions get a new format, **v7**. The older formats keep working.
-- Blocks stay at 25 seconds. No Mainnet activation date is set yet.
+- Blocks stay at 25 seconds. NU8 went live on Mainnet on December 17, 2026.
 
 ---
 
@@ -73,7 +73,7 @@ A transaction is like a shipping box with compartments. The v7 format ([ZIP 248]
 
 - It does not make the shielded pools fully post-quantum. That pool comes in a later step, and NU8 prepares the ground for it.
 - It keeps blocks at 25 seconds, the speed set by [NU7](/zcash-tech/nu7) on November 6, 2026. The idea of 20-second blocks was dropped.
-- It has no Mainnet date. The activation height will be set in ZIP 280 once the specs are final.
+- It does not protect coins by itself. The new protection applies only to coins you move to a new address.
 
 <br/>
 
@@ -81,7 +81,7 @@ A transaction is like a shipping box with compartments. The v7 format ([ZIP 248]
 
 ### If you hold ZEC
 
-Right now, nothing. When a wallet update with NU8 support is out and the activation height is set:
+NU8 is live and the new address type is opt-in, so nothing breaks if you do nothing. Support arrives wallet by wallet, so check with your wallet before you move anything. When your wallet supports it:
 
 1. Update your wallet.
 2. Move transparent coins to your new post-quantum address.
@@ -91,11 +91,11 @@ Old coins stay spendable, so there is no need to rush.
 
 ### If you build a wallet
 
-Stage one: add the NU8 branch ID, and learn the activation height from several independent sources, for example two out of three. Stage two, after the final specs: receiving on the new addresses, balances, signing, Ledger and Keystone firmware, migration tools and protection against reusing one-time keys.
+NU8 is active on Mainnet, so the branch ID and the activation height are fixed. Add support for receiving on the new addresses, balances, signing, Ledger and Keystone firmware, migration tools and protection against reusing one-time keys.
 
 ### If you run an exchange or a mining pool
 
-Block rewards can no longer be paid to Sapling, and shielding new coins into Sapling stops working. Plan for Ironwood or transparent payout addresses and for the new address type once the specs are final.
+Block rewards can no longer be paid to Sapling, and shielding new coins into Sapling stops working. Run Zebra 8.0.0 or later. Plan for Ironwood or transparent payout addresses and for the new address type.
 
 <br/>
 
@@ -103,7 +103,7 @@ Block rewards can no longer be paid to Sapling, and shielding new coins into Sap
 
 An independent coinholder poll ran from December 5 until 8 a.m. EST on December 8, 2026 (the [announcement](https://x.com/ZakuraZcash/status/2129364079995478024) came from Zakura). It asked three questions: hash-based signatures for transparent transactions, a temporary Ironwood pause if a vulnerability is proven, and turning off deposits into Sapling. About 1.63 million ZEC took part, and each answer got more than 99.5% "yes" ([The Block](https://www.theblock.co/news/ecosystems/2026-12-08-zcash-holders-back-post-quantum-upgrades-shielded-pool-safeguards-near-unanimous-vote-451502), [CoinMarketCap](https://coinmarketcap.com/academy/article/zcash-holders-vote-quantum-security-measures)).
 
-The poll is non-binding. ZODL backed the aims of all three measures and did not endorse the poll itself, and it notes that Sapling deposits are already in the draft NU8 scope ([ZODL's position on the Zcash Community Forum](https://forum.zcashcommunity.com/t/zodls-position-on-the-independent-coinholder-poll/59952)). Developers coordinate the upgrade through ZIPs. The Ironwood pause was only a poll question for an emergency, and NU8 has no such switch. See [Shielded Coinholder Voting](/zcash-tech/shielded-coinholder-voting).
+The poll is non-binding. ZODL backed the aims of all three measures and did not endorse the poll itself, and it notes that Sapling deposits are part of the NU8 scope ([ZODL's position on the Zcash Community Forum](https://forum.zcashcommunity.com/t/zodls-position-on-the-independent-coinholder-poll/59952)). Developers coordinate the upgrade through ZIPs. The Ironwood pause was only a poll question for an emergency, and NU8 has no such switch. See [Shielded Coinholder Voting](/zcash-tech/shielded-coinholder-voting).
 
 <br/>
 
@@ -122,7 +122,7 @@ The poll is non-binding. ZODL backed the aims of all three measures and did not 
 
 | Term | Plain-English meaning |
 |---|---|
-| NU8 | The next Zcash network upgrade, defined in ZIP 280 |
+| NU8 | A Zcash network upgrade that activated on December 17, 2026, defined in ZIP 280 |
 | Post-quantum | Designed to resist attacks by a large quantum computer |
 | Bonsai | A signature scheme built from hash functions, for transparent coins (ZIP 274) |
 | Transparent address | A public address, starting with `t`, that works like a Bitcoin address |
